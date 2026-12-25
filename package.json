@@ -1,8 +1,8 @@
 {
   "name": "mcp-french-associations",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "mcpName": "io.github.Hug0x0/mcp-french-associations",
-  "description": "MCP server for French associations: RNA, JOAFE, grants/subventions, and public dataset discovery.",
+  "description": "Find French associations by name, purpose or place, with their Journal officiel history.",
   "type": "module",
   "bin": {
     "mcp-french-associations": "./dist/index.js"
