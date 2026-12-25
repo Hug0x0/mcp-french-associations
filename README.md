@@ -13,6 +13,14 @@ Run the MCP and call `french_associations_get_sources` first to inspect source c
 
 ## Install
 
+Requires Node.js 20+.
+
+```bash
+claude mcp add french-associations -- npx -y mcp-french-associations
+```
+
+From source:
+
 ```bash
 npm install
 npm run build
@@ -27,7 +35,7 @@ npm run dev
   "mcpServers": {
     "french-associations": {
       "command": "npx",
-      "args": ["mcp-french-associations"]
+      "args": ["-y", "mcp-french-associations"]
     }
   }
 }
