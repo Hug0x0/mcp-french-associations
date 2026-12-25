@@ -2,14 +2,22 @@
 
 MCP server for French associations: RNA, JOAFE, grants/subventions, and public dataset discovery.
 
+## What you can ask
+
+- "Which climbing associations are there in Haute-Savoie?"
+- "Which associations were created in Annecy this month?"
+
 ## Tools
 
-Run the MCP and call `french_associations_get_sources` first to inspect source coverage. This server also exposes domain-specific tools for the topic described above.
+| Tool | What it does |
+|---|---|
+| `french_associations_search` | Active associations by name, commune or department |
+| `french_associations_search_announcements` | Associations created, changed or dissolved, by purpose, place or date (Journal officiel) |
+| `french_associations_get_association` | One association by RNA or SIREN number, with its history |
+| `french_associations_search_datasets`, `french_associations_get_dataset`, `french_associations_search_subsidies` | Datasets about associations and grants |
+| `french_associations_build_search_plan` | Queries to continue a search elsewhere |
 
-- `french_associations_search_datasets`
-- `french_associations_get_dataset`
-- `french_associations_build_search_plan`
-- `french_associations_search_subsidies`
+No API key is needed. Officers' names and street addresses are left out on purpose.
 
 ## Install
 
@@ -47,6 +55,8 @@ npm run dev
 - JOAFE: https://www.journal-officiel.gouv.fr/pages/associations/
 - Public subsidies data: https://www.data.gouv.fr/datasets/?q=subventions+associations
 - data.gouv.fr API: https://doc.data.gouv.fr/api/reference/
+- Journal officiel des associations: https://www.journal-officiel.gouv.fr/pages/associations-recherche/
+- Company search: https://recherche-entreprises.api.gouv.fr/
 
 ## Publishing
 

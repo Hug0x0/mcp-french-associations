@@ -4,6 +4,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import { readFileSync } from 'node:fs';
+import { getAssociation, searchAnnouncements, searchAssociations } from './associations.js';
 
 /** Version from package.json, which npm always ships next to dist/. */
 const VERSION: string = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
@@ -69,9 +70,9 @@ function textFromHtml(html: string): string {
     .trim();
 }
 
-async function fetchJson<T>(url: string): Promise<T> {
+async function fetchJson<T>(url: string, timeoutMs = REQUEST_TIMEOUT_MS): Promise<T> {
   const response = await fetch(url, {
-    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeoutMs),
     headers: {
       Accept: 'application/json,*/*',
       'User-Agent': `${CONFIG.name}/${VERSION} (+https://github.com/Hug0x0/${CONFIG.name})`,
@@ -231,6 +232,37 @@ server.tool('french_associations_search_subsidies', 'Search data.gouv.fr for pub
 }, async ({ place_or_topic, page_size }) => {
   try { return jsonResult(await searchDataGouv(place_or_topic ? `subventions associations ${place_or_topic}` : 'subventions associations', page_size)); }
   catch (error) { return errorResult(error instanceof Error ? error.message : 'Failed to search subsidy datasets'); }
+});
+
+server.tool('french_associations_search', 'Find active associations by name, commune or department in the national company register.', {
+  query: z.string().min(3).optional().describe('Words of the name, e.g. "escalade", "judo club".'),
+  commune: z.string().optional().describe('Commune name or INSEE code.'),
+  department: z.string().regex(/^(\d{2,3}|2[abAB])$/).optional().describe('Department code, e.g. 69, 2A, 974.'),
+  page: z.number().int().min(1).max(400).default(1),
+  limit: z.number().int().min(1).max(25).default(10),
+}, async (search) => {
+  try { return jsonResult(await searchAssociations(search, fetchJson)); }
+  catch (error) { return errorResult(error instanceof Error ? error.message : 'Failed to search associations'); }
+});
+
+server.tool('french_associations_search_announcements', 'Search the Journal officiel for associations created, changed or dissolved, by purpose, place, date or RNA number. Covers small associations too.', {
+  query: z.string().optional().describe('Words of the name or purpose.'),
+  rna: z.string().optional().describe('RNA number, e.g. W742009145.'),
+  commune: z.string().optional().describe('Commune name, spelled exactly, e.g. "Annecy".'),
+  department: z.string().regex(/^(\d{2,3}|2[abAB])$/).optional().describe('Department code, e.g. 69, 2A, 974.'),
+  event: z.enum(['creation', 'change', 'dissolution']).optional(),
+  since: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe('Published on or after this date, YYYY-MM-DD.'),
+  limit: z.number().int().min(1).max(50).default(20),
+}, async (search) => {
+  try { return jsonResult(await searchAnnouncements(search, fetchJson)); }
+  catch (error) { return errorResult(error instanceof Error ? error.message : 'Failed to search announcements'); }
+});
+
+server.tool('french_associations_get_association', 'Get one association by RNA or SIREN number: register entry and history of its Journal officiel notices.', {
+  id: z.string().describe('RNA number (W...) or SIREN number.'),
+}, async ({ id }) => {
+  try { return jsonResult(await getAssociation(id, fetchJson)); }
+  catch (error) { return errorResult(error instanceof Error ? error.message : 'Failed to fetch association'); }
 });
 
 

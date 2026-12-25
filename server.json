@@ -2,17 +2,17 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Hug0x0/mcp-french-associations",
   "title": "French Associations",
-  "description": "French associations: RNA and JOAFE datasets, subsidies and search plans.",
+  "description": "Find French associations by name, purpose or place, with their Journal officiel history.",
   "repository": {
     "url": "https://github.com/Hug0x0/mcp-french-associations",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.2.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "mcp-french-associations",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "transport": {
         "type": "stdio"
       }
