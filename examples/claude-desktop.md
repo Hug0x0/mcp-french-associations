@@ -5,7 +5,7 @@
   "mcpServers": {
     "french-associations": {
       "command": "npx",
-      "args": ["mcp-french-associations"]
+      "args": ["-y", "mcp-french-associations"]
     }
   }
 }
